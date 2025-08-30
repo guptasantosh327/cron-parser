@@ -13,7 +13,7 @@ A simple TypeScript CLI app that takes cron strings and shows you when they'll a
   - Month/day names (`jan`, `mon`, etc.) - easier to read
 - Shows errors if you mess up the syntax
 - Outputs in a nice table format
-- Written in TypeScript (cause why not)
+- Written in TypeScript
 - Has some tests (not perfect but good enough)
 
 ## Getting Started
@@ -107,23 +107,6 @@ command         /usr/bin/find
 - `jan,feb` - Month names (easier to remember)
 - `mon,fri` - Day names (same thing)
 
-## For developers
-
-### How the code is organized
-
-```
-src/
-├── types/
-│   └── CronField.ts          # Types and field configs
-├── parsers/
-│   ├── CronFieldParser.ts    # Parses individual fields
-│   └── CronExpressionParser.ts # Parses the whole expression
-├── formatters/
-│   └── CronOutputFormatter.ts # Makes it look pretty
-├── services/
-│   └── CronParserService.ts  # Main service that ties it all together
-└── index.ts                  # Entry point for CLI
-```
 
 ### Running the tests
 
@@ -155,32 +138,12 @@ npm run lint:fix
 - Basic error handling for when things go wrong
 - Modular structure so it's easier to maintain (hopefully)
 
-## When things go wrong
-
-The app tries to give you helpful error messages when you mess up:
-
-- Field values that are out of range
-- Wrong number of fields in the expression
-- Ranges where start is bigger than end (that doesn't make sense)
-- Step values that are 0 or negative
-- Missing or empty commands
 
 ## Testing stuff
 
 There are some tests to make sure things work:
 
 - Unit tests for individual parts
-- Integration tests to make sure everything works together
 - Tests for error cases (when things break)
 
-## Want to help?
 
-1. Fork this repo
-2. Make a branch for your changes (`git checkout -b feature/something-cool`)
-3. Commit your stuff (`git commit -m 'Added something cool'`)
-4. Push it up (`git push origin feature/something-cool`)
-5. Make a pull request
-
-## License
-
-MIT License - check the LICENSE file for the boring details.
